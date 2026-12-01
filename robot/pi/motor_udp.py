@@ -1,7 +1,15 @@
+import ipaddress
+import os
 import socket
 import sys
 import time
 from gpiozero import DigitalOutputDevice, AngularServo
+
+# Restrict the unauthenticated listener to loopback unless an operator selects
+# a specific address on an isolated network.
+UDP_IP = str(ipaddress.IPv4Address(os.environ.get("ROVER_BIND_IP", "127.0.0.1")))
+if UDP_IP == "0.0.0.0":
+    raise ValueError("ROVER_BIND_IP must identify one local interface")
 
 # --- MOTOR GPIO CONFIGURATION ---
 # Format: (Forward Pin, Backward Pin)
@@ -80,7 +88,6 @@ def execute_command(cmd):
         handle_servo(cmd)
 
 # --- NETWORK CONFIGURATION ---
-UDP_IP = "0.0.0.0"
 UDP_PORT = 5005
 
 sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
