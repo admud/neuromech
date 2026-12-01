@@ -3,8 +3,11 @@
 The rover is a 4-wheel mecanum chassis with a Raspberry Pi, a dual
 L298N-style motor driver, and a pan/tilt camera gimbal on two servos. The
 Pi runs [`pi/motor_udp.py`](pi/motor_udp.py), a UDP listener on **port
-5005**, reachable as `NeuroMech.local` on the same network (e.g. the iPhone
-hotspot).
+5005**. The listener defaults to loopback. For the existing remote setup,
+set `ROVER_BIND_IP` on the Pi to its specific address on a dedicated,
+access-controlled network before starting the controller. The command
+protocol has no sender authentication. Keep that interface isolated from
+untrusted peers.
 
 ## `pi/`: code that runs on the Raspberry Pi
 

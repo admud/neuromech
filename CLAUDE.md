@@ -76,7 +76,7 @@ web/                    static pages served by the hub, no build step
     vendor/three/       vendored three.js (no CDN)
 e2e/                    browser/sim end-to-end scenario scripts (node + headless Chrome over CDP); see e2e/README.md
 robot/                  rover side. ugv_controller.py = manual UDP keyboard tool (runs on the laptop)
-  pi/                   code on the Raspberry Pi: motor_udp.py (UDP :5005 listener, 0.6 s watchdog), motor + servo tests
+  pi/                   code on the Raspberry Pi: motor_udp.py (loopback UDP :5005 by default, ROVER_BIND_IP for an isolated interface, 0.6 s watchdog), motor + servo tests
 ```
 
 ## Environment
